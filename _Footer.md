@@ -38,12 +38,20 @@ A data structure used by the CPU (in x86 architecture) to describe a memory segm
 ### Base
 A 32-bit value containing the linear address where the segment begins.
 
+#### In kfs2
+- why all base is 0?
+because OS uses 'flat memory model'
+
+
+
 ### Limit
 A 20-bit value defining the address of the last accessible data. 
 
 The length is one more than the value stored here. 
 
 How exactly this should be interpreted depends on the Granularity bit of the segment descriptor.
+
+#### In kfs2
 
 
 ### Acess
@@ -62,6 +70,7 @@ bit: 7  6  5  4  3  2  1  0
 | RW  | Readable / Writable          | Data: writable, Code: readable |
 | A   | Accessed                     | Set by CPU when the segment is accessed |
 
+#### In kfs2
 ```
 P | DPL | S | E | DC | RW | A
 1   00    1   0   0    1   0   ← kernel code (0x9A)
@@ -69,13 +78,18 @@ P | DPL | S | E | DC | RW | A
 1   11    1   0   0    1   0   ← user code (0xFA)
 1   11    1   1   0    1   0   ← user data (0xF2)
 ```
-
 - E   → code vs data
 - DPL → kernel(0) vs user(3)
 
 ### Flags
+```
+bit: 7  6   5  4
+     G  DB  L  AVL
+```
+| Bit | Name                     | Meaning |
+|-----|--------------------------|--------|
+| G   | Granularity flag         | 0 = limit is 1 bytes block, 1 = limit is 4 KiB blocks |
+| DB  | Default operation size   | 0 = 16-bit segment, 1 = 32-bit segment |
+| L   | Long mode flag           | 0 = not 64-bit, 1 = 64-bit code segment |
 
-
-#### why all base is 0?
-because OS uses 'flat memory model'
-
+#### In kfs2
