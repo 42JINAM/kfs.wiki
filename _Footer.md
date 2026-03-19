@@ -35,10 +35,10 @@ A data structure used by the CPU (in x86 architecture) to describe a memory segm
 +-----------------------------------------------------------------+
 ```
 
-#### Base
+### Base
 A 32-bit value containing the linear address where the segment begins.
 
-#### Limit
+### Limit
 A 20-bit value defining the address of the last accessible data. 
 
 The length is one more than the value stored here. 
@@ -46,7 +46,7 @@ The length is one more than the value stored here.
 How exactly this should be interpreted depends on the Granularity bit of the segment descriptor.
 
 
-#### Acess
+### Acess
 ```
 bit: 7  6  5  4  3  2  1  0
      P  DPL   S  E  DC RW A
@@ -72,6 +72,9 @@ P | DPL | S | E | DC | RW | A
 
 - E   → code vs data
 - DPL → kernel(0) vs user(3)
+
+### Flags
+
 
 #### why all base is 0?
 because OS uses 'flat memory model'
