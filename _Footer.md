@@ -17,7 +17,7 @@ In our projct, GDT should contains entries below:
 
 
 ## Segment descriptor = GDT entry structure
-A data structure used by the CPU (in x86 architecture) to describe a memory segment. It is 8 bytes (64 bits)
+A segment descriptor is a data structure used by the CPU (in x86 architecture) to describe a memory segment. It is 8 bytes (64 bits)
 
 [check image](https://en.wikipedia.org/wiki/Segment_descriptor)
 
