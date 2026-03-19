@@ -48,22 +48,31 @@ But in protected mode, the 16 bit register contains the value of the segment sel
 
 ## The values of each segment registers 
 
-CS:0x08 (코드 세그먼트)
+CS:0x08 (Code segment)
 
-├── Type = Code (실행만 가능)
+├── Type = Code (execute only)
 
-├── 읽기/쓰기 불가능 → 코드 수정 방지
+├── No read / write  
 
-└── DPL=0 (커널 전용)
+└── DPL=0 (for kernel)
 
  
-DS:0x10 (데이터 세그먼트)  
+DS:0x10 (Data segment)  
 
-├── Type = Data (읽기/쓰기 가능)
+├── Type = Data (read / write )
 
-└── 코드 실행 불가능
+└── Non-executable
 
-- DS == SS == ES == FS == GS == 0x10 (in flat memory model) 
+- DS == SS == ES == FS == GS == 0x10 (in flat memory model) (0x10 = gdt[2]) 
+- But CS,DS, ES, FS, GS,SS are independent of each other
+- CS cannot be changed directly (only from cpu)
+
+
+## flat memory model 
+There is no boundary between data/stack segments.
+Data, stack, ES/FS/GS all shares one flat 4GB area(they have same base address and we use paging for separating the area). 
+
+
 
 ## Descriptor Cache
 The cache for each selectors (CS, SS, DS, ES, FS, GS) include descriptor type, access rights, base and limit.
