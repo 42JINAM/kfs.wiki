@@ -1,18 +1,17 @@
 # kfs2
 
 ## GDT (global descriptor table)
-A data structure used to define the different **memory areas**: 
+The Global Descriptor Table (GDT) is a binary data structure specific to the IA-32 and x86-64 architectures. It contains entries telling the **CPU** about **memory segments**. 
 
-the base address, the size and access privileges like execute and write.
+GDT is used to define memory segments and access permissions, like kernel vs user mode.
 
-These memory areas are called "**segments**".
-
-- **Kernel code**, used to store the executable binary code
+In our projct, GDT should contains entries below:
+- **Kernel code**
 - **Kernel data**
-- **Kernel stack**, used to store the call stack during kernel execution
-- **User code**, used to store the executable binary code for user programs
-- **User program data**
-- **User stack**, used to store the call stack during execution in userland
+- **Kernel stack**
+- **User code**
+- **User data**
+- **User stack**
 
 *process memory layout used by operating systems (OS view)*
 
