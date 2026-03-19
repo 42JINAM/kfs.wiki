@@ -9,7 +9,7 @@ GDTR is a special register(system register) in x86 CPU that holds the address an
 
 It's a 48bit register. The lower 16 bits specify gdt's size and the upper 32 bits specify the base address in memory. 
 
-# loading GDTR
+## loading GDTR
 to load the gdtr, the instruction LGDT is used
 ``` assembly
 lgdt [gdtr]
