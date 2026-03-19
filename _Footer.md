@@ -62,7 +62,7 @@ The OS uses paging (page tables) to:
 - protect memory
 - map virtual → physical memory
 
-Yes, all segments refer to the same space. We call it, 'flat momery model'.
+Yes, all segments refer to the same space. We call it, **flat momery model**.
 
 ### Limit
 A 20-bit value defining the address of the last accessible data. 
