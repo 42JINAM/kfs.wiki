@@ -15,7 +15,7 @@ to load the gdtr, the instruction LGDT is used
 lgdt [gdtr]
 ```
 
-# How the CPU uses it
+## How the CPU uses it
 
 When the value of the selector is changed, cpu gets the base address of gdt from GDTR.
 Then it finds the descriptor with the index obtained from the segment selector. 
