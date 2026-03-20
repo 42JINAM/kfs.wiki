@@ -38,9 +38,9 @@ But in protected mode, the 16 bit register contains the value of the segment sel
   
 ## Layout
 
-- Index(13bit)
-- TI(1bit: gdt or ldt)
-- RPL(2bit) privilege
+- Index (13bit)
+- TI (1bit: gdt or ldt)
+- RPL (2bit) privilege
 
 ## Types
 
