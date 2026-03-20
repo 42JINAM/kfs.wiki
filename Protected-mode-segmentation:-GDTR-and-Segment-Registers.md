@@ -18,8 +18,11 @@ lgdt [gdtr]
 ## How the CPU uses it
 
 When the value of the selector is changed, cpu gets the base address of gdt from GDTR.
+
 Then it finds the descriptor with the index obtained from the segment selector. 
+
 After getting the descriptor, CPU compares values between DPL of the descriptor and RPL of the segment selector. 
+
 If the values are equal, CPU caches the descriptor in the segment register.
 
 DPL : descriptor privilege level
@@ -28,7 +31,9 @@ RPL : Requested Privilege Level
 
 # Segment registers ( == segment selector) 
 The segment registers point their segment. 
+
 In real mode, they point their segment base's address directly.
+
 But in protected mode, the 16 bit register contains the value of the segment selector.
   
 ## Layout
@@ -70,6 +75,7 @@ DS:0x10 (Data segment)
 
 ## flat memory model 
 There is no boundary between data/stack segments.
+
 Data, stack, ES/FS/GS all shares one flat 4GB area(they have same base address and we use paging for separating the area). 
 
 
