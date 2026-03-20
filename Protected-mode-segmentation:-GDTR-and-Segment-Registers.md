@@ -53,24 +53,18 @@ But in protected mode, the 16 bit register contains the value of the segment sel
 
 ## The values of each segment registers 
 
+### CS register
 CS:0x08 (Code segment)
+- CS cannot be changed directly (only from cpu)
+- type field : Excute-only
 
-├── Type = Code (execute only)
-
-├── No read / write  
-
-└── DPL=0 (for kernel)
-
- 
+### DS register 
 DS:0x10 (Data segment)  
 
-├── Type = Data (read / write )
 
-└── Non-executable
-
+### The others (SS, ES, FS, GS) in flat memory model
 - DS == SS == ES == FS == GS == 0x10 (in flat memory model) (0x10 = gdt[2]) 
 - But CS,DS, ES, FS, GS,SS are independent of each other
-- CS cannot be changed directly (only from cpu)
 
 
 ## flat memory model 
