@@ -1,6 +1,4 @@
-# kfs2
-
-## GDT (global descriptor table)
+# GDT (global descriptor table)
 The Global Descriptor Table (GDT) is a binary data structure specific to the IA-32 and x86-64 architectures. It contains entries telling the **CPU** about **memory segments**. 
 
 GDT is used to define memory segments and access permissions, like kernel vs user mode.
@@ -16,7 +14,7 @@ In our projct, GDT should contains entries below:
 *process memory layout used by operating systems (OS view)*
 
 
-## Segment descriptor = GDT entry structure
+# Segment descriptor = GDT entry structure
 A segment descriptor is a data structure used by the CPU (in x86 architecture) to describe a memory segment. It is 8 bytes (64 bits)
 
 [check image](https://en.wikipedia.org/wiki/Segment_descriptor)
@@ -124,7 +122,7 @@ L = 0	Not 64-bit
 AVL = 0	Unused
 ```
 
-### All descriptor
+## All descriptor
 With flat model:
 
 | Index | Segment Name     | Base | Limit        | Access | Flags | DPL |
