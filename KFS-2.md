@@ -1,9 +1,15 @@
 # GDT (global descriptor table)
 The Global Descriptor Table (GDT) is a binary data structure specific to the IA-32 and x86-64 architectures. It contains entries telling the **CPU** about **memory segments**. 
 
+Gdt is traditionally placed at 0x00000800 to avoid BIOS data areas (0x4000 - 0x7ff)
+
+(It's the first 640KB memory space in RAM that os/programs can directly access)
+
+(memory map)[https://wiki.osdev.org/Memory_Map_(x86)]
+
 GDT is used to define memory segments and access permissions, like kernel vs user mode.
 
-In our projct, GDT should contains entries below:
+In our project, GDT should contains entries below:
 - **Kernel code**
 - **Kernel data**
 - **Kernel stack**
@@ -216,6 +222,34 @@ DS:0x10 (Data segment)
 - But CS,DS, ES, FS, GS,SS are independent of each other
 
 
+### set up registers
+
+```
+gdt_flush:
+    mov eax, [esp+4]    ; esp+4 = argument: &gp
+    lgdt [eax]          ; load GDT
+
+    ; Reload data segment registers
+    mov ax, 0x10        ; kernel data selector
+    mov ds, ax
+    mov es, ax
+    mov fs, ax
+    mov gs, ax
+    mov ss, ax
+
+    ; Reload code segment (CS) with far jump
+    jmp 0x08:.flush
+    ; jmp selector:offset
+
+.flush:
+    ret
+```
+As mentioned earlier, DS, SS, ES, FS, GS shares whole memory space and we can directly put values.
+
+But CPU doesn't allow us to put value in CS. The most easy way for that is using far jmp. 
+
+Far jump updates CS and EIP atomically.
+
 ## flat memory model 
 There is no boundary between data/stack segments.
 
@@ -232,4 +266,3 @@ The cache for each selectors (CS, SS, DS, ES, FS, GS) include descriptor type, a
 
 [wikibooks](https://en.wikibooks.org/wiki/X86_Assembly/Global_Descriptor_Table)
 [descriptor cache](https://wiki.osdev.org/Descriptor_Cache)
-
